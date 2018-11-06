@@ -1,0 +1,48 @@
+Welcome to the ros.package wiki, a collection of information about the Autonomous Racing project (TU Dortmund).
+
+Table of Contents
+=================
+* [Purpose of this project](#purpose-of-this-project)
+* [About us](#about-us)
+* [Contributing to the project](#contributing-to-the-project)
+* [Setting up the development environment](#setting-up-the-development-environment)
+* [Details about the software](#details-about-the-software)
+* [Details about the car](#details-about-the-car)
+* [Dependencies of the project](#dependencies-of-the-project)
+
+## Purpose of this project
+Autonomous Racing!
+We develop the software for a self driving car, that is capable of driving on racing tracks as fast as possible, completely autonomous. The car, in this case, is a electric car with the scale 1 to 10. It uses several sensors, to observe its environment and try's to find the optimal path and speed to finish the race.
+
+## About us
+This project is developed in the context of the Technical University Dortmund (Germany). A project group, consisting of 12 information technology students, that works on a software development project for 1 year.
+
+## Contributing to the project
+In order to submit code to this project, several guidelines and rules have to be considered:
+* Pull requests
+  * Any changes on the master-branch need to be submitted trough pull requests
+  * A pull request has to be approved by at least 1 person before it can be merged
+* Code guidelines
+  * Any C++ code has the be formatted as specified in the .clang-format file
+  * Any Python code has to be formatted as specified by the [PEP 8 Style Guide](https://www.python.org/dev/peps/pep-0008/)
+  * See [Setting up the development environment](#setting-up-the-development-environment) for more details on how to format code
+* Any code, messages, comments, etc should be written in English
+  
+## Setting up the development environment
+* [Formatting C++ code with .clang-format]()
+
+## Details about the software
+* [Node Architecture]()
+* [Important ROS topics and messages]()
+* ...
+
+## Details about the car
+* [Car description]()
+* [Focbox]()
+* [Turning radius]()
+* [Tires]()
+* ...
+
+## Dependencies of the project
+* [ROS](http://www.ros.org/)
+
