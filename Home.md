@@ -33,7 +33,7 @@ In order to submit code to this project, several guidelines and rules have to be
 
 ## Details about the software
 * [Node Architecture]()
-* [Important ROS topics and messages]()
+* [Important ROS topics and messages](Important-ROS-topics-and-messages)
 * ...
 
 ## Details about the car
