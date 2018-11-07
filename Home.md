@@ -12,10 +12,10 @@ Table of Contents
 
 ## Purpose of this project
 Autonomous Racing!
-We develop the software for a self driving car, that is capable of driving on racing tracks as fast as possible, completely autonomous. The car, in this case, is a electric car with the scale 1 to 10. It uses several sensors, to observe its environment and try's to find the optimal path and speed to finish the race.
+We develop the software for a self driving car, that is capable of driving on racing tracks as fast as possible, completely autonomous. The car, in this case, is a electric car in the scale 1 to 10, inspired by the [F1/10 Competition](http://f1tenth.org/). It uses several sensors, to observe its environment and try's to find the optimal path and speed to finish the race.
 
 ## About us
-This project is developed in the context of the Technical University Dortmund (Germany). A project group, consisting of 12 information technology students, that works on a software development project for 1 year.
+This project is developed in the context of the Technical University Dortmund (Germany). A project group, consisting of 12 information technology students, works on a software development project for 1 year.
 
 ## Contributing to the project
 In order to submit code to this project, several guidelines and rules have to be considered:
@@ -29,7 +29,7 @@ In order to submit code to this project, several guidelines and rules have to be
 * Any code, messages, comments, etc should be written in English
   
 ## Setting up the development environment
-* [Formatting C++ code with .clang-format]()
+* [Formatting C++ and Python code]()
 
 ## Details about the software
 * [Node Architecture]()
