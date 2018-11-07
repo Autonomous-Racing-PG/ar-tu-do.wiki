@@ -29,7 +29,7 @@ In order to submit code to this project, several guidelines and rules have to be
 * Any code, messages, comments, etc should be written in English
   
 ## Setting up the development environment
-* [Formatting C++ and Python code]()
+* [Formatting C++ and Python code](Formatting C++ and Python code)
 
 ## Details about the software
 * [Node Architecture]()
