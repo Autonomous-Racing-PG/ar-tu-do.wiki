@@ -30,6 +30,7 @@ In order to submit code to this project, several guidelines and rules have to be
   
 ## Setting up the development environment
 * [Formatting C++ and Python code](Formatting-Cpp-and-Python-code)
+* ...
 
 ## Details about the software
 * [Node Architecture]()
