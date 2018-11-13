@@ -2,6 +2,12 @@ Here you can find a collection of all important ROS topics and messages that are
 
 # Input
 ### (Gazebo) Hokuyo LIDAR
+
+External Packages
+```
+Consider using the [urg_node package](http://wiki.ros.org/urg_node) to handle the Hokuyo LIDAR input
+```
+
 The LIDAR publishes it's data to the topic
 ```
 TODO
