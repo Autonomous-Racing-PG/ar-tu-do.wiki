@@ -39,7 +39,7 @@ In order to submit code to this project, several guidelines and rules have to be
 
 ## Details about the car
 * [Car description]()
-* [Focbox]()
+* [Focbox](https://github.com/Autonomous-Racing-PG/ros.package/wiki/Focbox)
 * [Turning radius]()
 * [Tires]()
 * ...
