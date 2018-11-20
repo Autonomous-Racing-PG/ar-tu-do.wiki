@@ -9,6 +9,10 @@ The easiest way is to flash a firmware, in which it is already enabled:
 4. Select VESC_servoout.bin
 5. Update firmware (click on the "Download"-Button next to the progress bar)
 
+
+***
+
+
 ### VESC Ros Node
 To control the car via a console window, follow these steps:\
 **First terminal:**
