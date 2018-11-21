@@ -30,7 +30,7 @@ In order to submit code to this project, several guidelines and rules have to be
   
 ## Setting up the development environment
 * [Formatting C++ and Python code](Formatting-Cpp-and-Python-code)
-* ...
+* [Setting up Ubuntu 16.04 for development](Setting-up-Ubuntu-16.04-for-development)
 
 ## Details about the software
 * [Source code documentation](https://autonomous-racing-pg.github.io/ros.package/html/index.html)
