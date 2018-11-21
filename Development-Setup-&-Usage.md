@@ -34,4 +34,5 @@ One time setup:
 
 To run:
 
+    TODO: this no longer works
     roslaunch dev.launch
