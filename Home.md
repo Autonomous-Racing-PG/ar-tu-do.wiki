@@ -35,7 +35,6 @@ In order to submit code to this project, several guidelines and rules have to be
 ## Details about the software
 * [Source code documentation](https://autonomous-racing-pg.github.io/ros.package/html/index.html)
 * [Important ROS topics and messages](Important-ROS-topics-and-messages)
-* ...
 
 ## Details about the car
 * [Car description](Car-description)
