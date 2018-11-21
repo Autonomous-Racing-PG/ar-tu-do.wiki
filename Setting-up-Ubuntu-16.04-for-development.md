@@ -1,0 +1,30 @@
+# Essential
+## Installing ROS kinetic
+Follow [this](http://wiki.ros.org/kinetic/Installation/Ubuntu) tutorial to install ROS kinetic
+
+# Optional
+## Setup Gitkraken
+* Install it by
+  * downloading the **Linux (.deb)** from [here](https://www.gitkraken.com/download) and installing it
+  * or by installing it through the Ubuntu software center
+* Navigate to **Open a project > Clone > Github.com** and select the repository and a local folder 
+
+## Setup nice looking terminal with zsh 
+Follow [this](https://gist.github.com/renshuki/3cf3de6e7f00fa7e744a) tutorial.
+
+## Setup Visual Studio Code
+* Install it by 
+  * downloading the **.deb package (64-bit)** from [here](https://code.visualstudio.com/docs/setup/linux) and installing it
+  * or by installing it through the Ubuntu software center
+* Install the following extensions
+  * C/C++
+  * C/C++ Clang Command Adapter
+  * C/C++ Intellisense
+  * CMake
+  * CMake Tools
+  * ROS
+  * Msg Language Support
+* You may have to install **clang** by tying in the terminal: **sudo apt-get install clang**
+* Inside VSCode go to **File > Open Folder** and open the catkin-workspace (called **ros_ws** in our case). Syntax highlighting etc. will only work if you open the catkin-workspace (the folder should also contain a **.catkin_workspace** file, if not build the project one trough the terminal using **catkin_make**)
+* If errors appear on some of the includes, like for example on **#include <time.h>** click the little lamp and select the path of your ROS installation 
+
