@@ -25,6 +25,6 @@ Follow [this](https://gist.github.com/renshuki/3cf3de6e7f00fa7e744a) tutorial.
   * ROS
   * Msg Language Support
 * You may have to install **clang** by tying in the terminal: **sudo apt-get install clang**
-* Inside VSCode go to **File > Open Folder** and open the catkin-workspace (called **ros_ws** in our case). Syntax highlighting etc. will only work if you open the catkin-workspace (the folder should also contain a **.catkin_workspace** file, if not build the project one trough the terminal using **catkin_make**)
+* Inside VSCode go to **File > Open Folder** and open the catkin-workspace (called **ros_ws** in our case). Syntax highlighting for ROS will only work if you open the catkin-workspace (the folder should also contain a **.catkin_workspace** file, if not build the project one trough the terminal using **catkin_make**)
 * If errors appear on some of the includes, like for example on **#include <time.h>** click the little lamp and select the path of your ROS installation 
 
