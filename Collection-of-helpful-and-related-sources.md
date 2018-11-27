@@ -31,6 +31,7 @@ The tag #IMPORTANT marks sources that are especially important or helpful (in my
 * [ROS node for MPU9250 imu](https://github.com/jusgomen/ros-mpu9250-imu) #ROS #IMU
 * [Racecar Simulator - Simulates an RC car in the MIT tunnel](https://github.com/mlab-upenn/racecar-simulator) #GAZEBO 
 * [Skeleton codes for F110 Fall 2018 course at UPenn](https://github.com/mlab-upenn/f110-fall2018-skeletons) #ROS #UBUNTU #GAZEBO #IMPORTANT
+* [UPenn f1/10 simulator](https://github.com/mlab-upenn/f1_10_sim) #GAZEBO #ACKERMANN
 
 
 ## Tools / APIs
