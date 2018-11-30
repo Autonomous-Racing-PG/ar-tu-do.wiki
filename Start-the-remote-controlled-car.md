@@ -10,7 +10,7 @@ start the xbox-driver and the following nodes, each in a new terminal
 xboxdrv
 rosrun joy joy-node
 rosrun auto-race-pg car_controller
-rosrun auto-race-pg remote_car
+rosrun auto-race-pg remote_joy
 ```
 
 ### Controlls
