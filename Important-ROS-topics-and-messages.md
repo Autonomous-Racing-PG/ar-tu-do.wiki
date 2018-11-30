@@ -38,6 +38,17 @@ The ROS-messages need to be of the type / form
 TODO
 ```
 
+### Car Controller
+The car-controller takes instructions from the following topics
+```
+/set/speed
+/set/angle
+```
+The ROS-messages need to be of the type / form
+```
+std_msg::Float64 (-1 to 1)
+```
+
 ### Gazebo simulated car
 In order to send control instructions to the car (simulated inside gazebo), messages have to be published on the topic
 ```
