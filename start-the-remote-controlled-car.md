@@ -4,7 +4,7 @@ ros-kinetic-joystick-drivers
 ```
 
 ### Steps
-- TODO starr focbox
+- TODO start focbox
 start the xbox-driver and the following nodes in a new terminal
 ```
 xboxdrv
