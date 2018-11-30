@@ -5,7 +5,7 @@ ros-kinetic-joystick-drivers
 
 ### Steps
 [focbox turorial](https://github.com/Autonomous-Racing-PG/ros.package/wiki/Focbox)
-start the xbox-driver and the following nodes in a new terminal
+start the xbox-driver and the following nodes, each in a new terminal
 ```
 xboxdrv
 rosrun joy joy-node
