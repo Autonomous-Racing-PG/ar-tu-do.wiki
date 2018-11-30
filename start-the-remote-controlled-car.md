@@ -12,3 +12,6 @@ rosrun joy joy-node
 rosrun auto-race-pg car_controller
 rosrun auto-race-pg remote_car
 ```
+
+### Controlls
+The angle can be controlled with the left Joystick, while the speed can be controlled by R2
