@@ -1,9 +1,9 @@
-the following packets have to be installed:
+The following packets have to be installed:
 ```
 ros-kinetic-joystick-drivers
 ```
 
-### steps
+### Steps
 - TODO starr focbox
 start the xbox-driver and the following nodes in a new terminal
 ```
@@ -14,4 +14,4 @@ rosrun auto-race-pg remote_car
 ```
 
 ### Controlls
-The angle can be controlled with the left Joystick, while the speed can be controlled by R2
+The angle can be controlled with the left Joystick, while the speed can be controlled by R2.
