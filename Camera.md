@@ -14,8 +14,18 @@ Open a terminal in the sample directory (e.g. `/positional tracking`) and execut
 Open a terminal in the build directory and run the sample:
 * `./ZED_Motion_Tracking`
 
+
 # ROS
+
 ## Starting the ZED node
 * `cd ~/catkin_ws/`
 * `source ~/.bashrc`
 * `roslaunch zed_wrapper zed.launch`
+
+## Displaying ZED data
+* `cd ~/catkin_ws/`
+* `source ~/.bashrc`
+* `roslaunch zed_display_rviz display.launch`
+
+## Advanced
+For more information see [https://www.stereolabs.com/docs/ros/](https://www.stereolabs.com/docs/ros/).
