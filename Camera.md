@@ -28,4 +28,4 @@ Open a terminal in the build directory and run the sample:
 * `roslaunch zed_display_rviz display.launch`
 
 ## Advanced
-For more information see [https://www.stereolabs.com/docs/ros/](https://www.stereolabs.com/docs/ros/).
+For more information on ROS integration see [https://www.stereolabs.com/docs/ros/](https://www.stereolabs.com/docs/ros/).
