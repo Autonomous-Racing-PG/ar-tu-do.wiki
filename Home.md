@@ -40,6 +40,7 @@ In order to submit code to this project, several guidelines and rules have to be
 * [Car description](Car-description)
 * [Focbox](Focbox)
 * [Camera](Camera)
+* [LIDAR](LIDAR)
 
 ## Dependencies of the project
 * [ROS](http://www.ros.org/)
