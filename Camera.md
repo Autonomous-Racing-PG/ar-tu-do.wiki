@@ -12,7 +12,7 @@ Open a terminal in the sample directory (e.g. `/positional tracking`) and execut
 
 **Run the program:**\
 Open a terminal in the build directory and run the sample:
-* `./ZED_Motion_Tracking`
+* e.g. `./ZED_Positional_Tracking`
 
 
 # ROS
