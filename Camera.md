@@ -1,2 +1,21 @@
 Documentation: [https://www.stereolabs.com/docs/getting-started/](https://www.stereolabs.com/docs/getting-started/)
 
+# Samples
+Samples are in `/usr/local/zed/sample`.
+To start an example, follow the instructions in `<sample directory>/README.md`:\
+**Build:**\
+Open a terminal in the sample directory (e.g. `/positional tracking`) and execute the following command:
+* `mkdir build`
+* `cd build`
+* `cmake ..`
+* `make`
+
+**Run the program:**\
+Open a terminal in the build directory and run the sample:
+* `./ZED_Motion_Tracking`
+
+# ROS
+## Starting the ZED node
+* `cd ~/catkin_ws/`
+* `source ~/.bashrc`
+* `roslaunch zed_wrapper zed.launch`
