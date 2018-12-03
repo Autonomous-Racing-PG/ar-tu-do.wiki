@@ -39,6 +39,7 @@ In order to submit code to this project, several guidelines and rules have to be
 ## Details about the car
 * [Car description](Car-description)
 * [Focbox](Focbox)
+* [Camera](ZED Camera)
 
 ## Dependencies of the project
 * [ROS](http://www.ros.org/)
