@@ -21,7 +21,7 @@ This page should describe behaviour on the `master` branch.
     TODO: this no longer works
     rostopic pub /cmd_vel geometry_msgs/Twist '[speed, 0.0, 0.0]' '[0.0, 0.0, angle]'
 
-TODO edit after here. Tutorial on how to start the car is [here](https://github.com/Autonomous-Racing-PG/ros.package/wiki/Start-the-remote-controlled-car)
+_TODO edit after here. Tutorial on how to start the car is [here](https://github.com/Autonomous-Racing-PG/ros.package/wiki/Start-the-remote-controlled-car)_
 
 ## Use the keyboard controller:
 
