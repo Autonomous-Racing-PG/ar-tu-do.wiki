@@ -1,6 +1,7 @@
 The following packets have to be installed:
 ```
 ros-kinetic-joystick-drivers
+ros-kinetic-joy
 ```
 
 ### Steps
