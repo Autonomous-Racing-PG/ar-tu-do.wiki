@@ -30,3 +30,10 @@ Open a terminal in the build directory and run the sample:
 
 ## Advanced
 For more information on ROS integration see [https://www.stereolabs.com/docs/ros/](https://www.stereolabs.com/docs/ros/).
+
+# YOLO
+To start a yolo example, execute the following commands:
+* `cd ~/zed-yolo/zed_cpp_sample/build`
+* `./darknet_zed ../../libdarknet/data/coco.names ../../libdarknet/cfg/yolov3-tiny.cfg yolov3-tiny.weights`
+\
+For more information see [https://github.com/stereolabs/zed-yolo/tree/master/zed_cpp_sample](https://github.com/stereolabs/zed-yolo/tree/master/zed_cpp_sample)
