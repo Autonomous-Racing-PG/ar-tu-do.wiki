@@ -27,6 +27,23 @@ TODO
 ### Gamepad
 TODO
 
+### Gazebo simulated car
+In order to send control instructions to the car (simulated inside gazebo), messages have to be published on the topics:
+
+Topics for controlling the velocity for every wheel:
+```
+- /racer/left_wheel_back_velocity_controller/command
+- /racer/right_wheel_back_velocity_controller/command
+- /racer/left_wheel_front_velocity_controller/command
+- /racer/right_wheel_front_velocity_controller/command
+```
+
+Topics for contorlling orientation of the front wheels:
+```
+- /racer/left_steering_hinge_position_controller/command
+- /racer/right_steering_hinge_position_controller/command
+```
+
 # Output
 ### Focbox of the real car
 In order to send control instructions to the car, messages have to be published on the topic
