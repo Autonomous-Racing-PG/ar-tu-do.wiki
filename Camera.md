@@ -1,4 +1,5 @@
-Documentation: [https://www.stereolabs.com/docs/getting-started/](https://www.stereolabs.com/docs/getting-started/)
+Documentation: [https://www.stereolabs.com/docs/getting-started/](https://www.stereolabs.com/docs/getting-started/)\
+Does **NOT** have an integrated IMU.
 
 # Samples
 Samples are in `/usr/local/zed/sample`.
