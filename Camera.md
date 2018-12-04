@@ -36,4 +36,8 @@ To start a yolo example, execute the following commands:
 * `cd ~/zed-yolo/zed_cpp_sample/build`
 * `./darknet_zed ../../libdarknet/data/coco.names ../../libdarknet/cfg/yolov3-tiny.cfg yolov3-tiny.weights`
 \
+\
+All .cfg are in `/libdarknet/cfg`. The corresponding weight files have to be downloaded from \[https://pjreddie.com/darknet/yolo/](https://pjreddie.com/darknet/yolo/) or via e.g.\
+`wget https://pjreddie.com/media/files/yolov3-tiny.weights`
+\
 For more information see [https://github.com/stereolabs/zed-yolo/tree/master/zed_cpp_sample](https://github.com/stereolabs/zed-yolo/tree/master/zed_cpp_sample)
