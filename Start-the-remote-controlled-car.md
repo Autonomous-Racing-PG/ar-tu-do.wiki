@@ -5,7 +5,8 @@ ros-kinetic-joy
 ```
 
 ### Steps
-[focbox turorial](https://github.com/Autonomous-Racing-PG/ros.package/wiki/Focbox)
+follow the [focbox turorial](https://github.com/Autonomous-Racing-PG/ros.package/wiki/Focbox)
+
 start the xbox-driver and the following nodes, each in a new terminal
 ```
 xboxdrv
