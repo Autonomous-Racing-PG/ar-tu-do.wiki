@@ -58,12 +58,18 @@ TODO
 ### Car Controller
 The car-controller takes instructions from the following topics
 ```
-/set/speed
-/set/angle
+/set/drive_param
 ```
 The ROS-messages need to be of the type / form
 ```
-std_msg::Float64 (-1 to 1)
+drive_msgs::drive_param
+```
+```
+/command
+```
+The ROS-messages need to be of the type / form
+```
+std_msgs::String
 ```
 
 ### Gazebo simulated car
