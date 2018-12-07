@@ -59,18 +59,15 @@ TODO
 The car-controller takes instructions from the following topics
 ```
 /set/drive_param
-```
-The ROS-messages need to be of the type / form
-```
-drive_msgs::drive_param
-```
-```
 /command
 ```
 The ROS-messages need to be of the type / form
 ```
+drive_msgs::drive_param
 std_msgs::String
 ```
+More info is [here](https://github.com/Autonomous-Racing-PG/ros.package/wiki/Car-Controller)
+
 
 ### Gazebo simulated car
 In order to send control instructions to the car (simulated inside gazebo), messages have to be published on the topic
