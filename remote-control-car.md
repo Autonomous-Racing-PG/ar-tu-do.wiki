@@ -5,14 +5,23 @@ ros-kinetic-joy
 ```
 
 ### Steps
-follow the [focbox turorial](https://github.com/Autonomous-Racing-PG/ros.package/wiki/Focbox)
+1. Follow the [focbox turorial](https://github.com/Autonomous-Racing-PG/ros.package/wiki/Focbox)
 
-then start the xbox-driver and the following nodes, each in a new terminal
+2. Start the xbox-driver 
 ```
 xboxdrv
-rosrun joy joy-node
-rosrun auto-race-pg car_controller
-rosrun auto-race-pg remote_joy
+```
+
+3. Build the workspace
+```
+cd ros_ws
+catkin_make
+source devel/setup.zsh (or setup.bash)
+```
+
+4. Launch the car teleoperation
+```
+roslaunch launch/car-teleop.launch
 ```
 
 ### Controlls
