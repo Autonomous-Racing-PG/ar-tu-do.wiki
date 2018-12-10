@@ -41,6 +41,7 @@ In order to submit code to this project, several guidelines and rules have to be
 * [Focbox](Focbox)
 * [Camera](Camera)
 * [LIDAR](LIDAR)
+* [Teleoperation of the car](Teleoperation-of-the-car)
 
 ## Dependencies of the project
 * [ROS](http://www.ros.org/)
