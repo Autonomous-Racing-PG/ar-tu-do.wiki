@@ -1,4 +1,4 @@
-The following packets have to be installed:
+The following ros packages have to be installed:
 ```
 ros-kinetic-joystick-drivers
 ros-kinetic-joy
