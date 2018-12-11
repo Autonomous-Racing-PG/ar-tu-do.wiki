@@ -1,5 +1,13 @@
 This project contains git hooks and formating scripts to make formating code easy.
 
+## Setup
+This project uses `autopep8` for automatic code formatting.
+Before you first use it, you need to install it like this:
+```
+sudo apt-get install pip
+pip install --upgrade autopep8
+```
+
 ## Git Hooks
 A git hook is a script that executes as soon as any changes are commited with git.
 
