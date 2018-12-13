@@ -4,7 +4,7 @@ This project contains git hooks and formating scripts to make formating code eas
 This project uses `autopep8` for automatic code formatting.
 Before you first use it, you need to install it like this:
 ```
-sudo apt-get install pip
+sudo apt-get install python-pip
 pip install --upgrade autopep8
 ```
 
