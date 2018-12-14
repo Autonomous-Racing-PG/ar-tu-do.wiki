@@ -1,5 +1,9 @@
 This page is a comprehensive list of the most important packages, nodes and messages of this project.
 
+This is a representation of the current setup (dashed nodes are external, dotted "nodes" are informal/not nodes):
+
+[[/images/node_graph/node_graph.svg|node graph]]
+
 ## Package: autonomous
 
 The "autonomous" package contains all code related to autonomous operation of the car.
