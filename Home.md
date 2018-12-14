@@ -28,6 +28,19 @@ In order to submit code to this project, several guidelines and rules have to be
   * Any Python code has to be formatted as specified by the [PEP 8 Style Guide](https://www.python.org/dev/peps/pep-0008/)
   * See [Setting up the development environment](#setting-up-the-development-environment) for more details on how to format code
 * Any code, messages, comments, etc should be written in English
+
+### Commit messages
+
+Commit messages SHOULD provide a descriptive summary of what was changed in a commit.
+Commit messages SHOULD start with a capital letter and contain a verb.
+
+Messages like "fixed a bug" or "improved code" are discouraged.
+Instead, the message SHOULD explain what bug was fixed or how the code was improved.
+
+Commit message that are related to a ticket SHOULD reference the ticket like this: `refs #42`, `implements #42`, `fixes #42`.
+
+If you would like to create "wip" commits, please do so locally or on a fork.
+
   
 ## Setting up the development environment
 * [Formatting C++ and Python code](Formatting-Cpp-and-Python-code)
