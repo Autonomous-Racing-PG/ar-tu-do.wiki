@@ -5,6 +5,7 @@ Table of Contents
 * [Purpose of this project](#purpose-of-this-project)
 * [About us](#about-us)
 * [Contributing to the project](#contributing-to-the-project)
+  * [Commit messages](#commit-messages)
 * [Setting up the development environment](#setting-up-the-development-environment)
 * [Details about the software](#details-about-the-software)
 * [Details about the car](#details-about-the-car)
