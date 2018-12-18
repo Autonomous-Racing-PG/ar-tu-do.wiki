@@ -7,16 +7,16 @@ digraph {
         car_controller;
         vesc_driver_node [style=dashed];
         "/commands/motor/speed\n/commands/servo/position" [shape = box];
-        car_controller -> "/commands/motor/speed\n/commands/servo/position";
-        "/commands/motor/speed\n/commands/servo/position" -> vesc_driver_node;
+        car_controller -> "/commands/motor/speed\n/commands/servo/position" -> vesc_driver_node;
     }
 
     subgraph cluster_manual_control {
         label = "manual control";
         joy [style=dashed];
         joystick_controller;
+        "/joy" [shape = box];
         keyboard_controller;
-        joy -> joystick_controller;
+        joy -> "/joy" -> joystick_controller;
         {rank=same; joystick_controller; keyboard_controller;}
     }
 
@@ -25,8 +25,7 @@ digraph {
         drive_param_converter;
         gazebo_simulation [style=dotted];
         "/racer/left_wheel_back_velocity_controller/command\n/racer/right_wheel_back_velocity_controller/command\n/racer/left_wheel_front_velocity_controller/command\n/racer/right_wheel_front_velocity_controller/command\n/racer/left_steering_hinge_position_controller/command\n/racer/right_steering_hinge_position_controller/command" [shape = box];
-        drive_param_converter -> "/racer/left_wheel_back_velocity_controller/command\n/racer/right_wheel_back_velocity_controller/command\n/racer/left_wheel_front_velocity_controller/command\n/racer/right_wheel_front_velocity_controller/command\n/racer/left_steering_hinge_position_controller/command\n/racer/right_steering_hinge_position_controller/command";
-        "/racer/left_wheel_back_velocity_controller/command\n/racer/right_wheel_back_velocity_controller/command\n/racer/left_wheel_front_velocity_controller/command\n/racer/right_wheel_front_velocity_controller/command\n/racer/left_steering_hinge_position_controller/command\n/racer/right_steering_hinge_position_controller/command" -> gazebo_simulation;
+        drive_param_converter -> "/racer/left_wheel_back_velocity_controller/command\n/racer/right_wheel_back_velocity_controller/command\n/racer/left_wheel_front_velocity_controller/command\n/racer/right_wheel_front_velocity_controller/command\n/racer/left_steering_hinge_position_controller/command\n/racer/right_steering_hinge_position_controller/command" -> gazebo_simulation;
     }
 
     "/set/drive_param" [shape = box];
