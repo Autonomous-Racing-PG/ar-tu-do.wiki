@@ -48,15 +48,17 @@ The "drive_msgs" package contains the necessary ROS messages for the F1/10 proje
 ### Message: drive_param
 
 This message describes the velocity and angle that the physical/simulated car should attain.
+For the velocity, 0 means the car rests and 1 and -1 are the fastest forward and reverse velocities.
+For the steering angle, 0 means the car drives straight and 1 and -1 are the sharpest turning angles possible (~30°).
 ```
 velocity:
     Type: Float64
-    Unit: ???
-    Range: 0 to infinity (negative?)
+    Unit: relative
+    Range: -1 to 1
 angle:
     Type: Float64
-    Unit: ???
-    Range: ???
+    Unit: relative
+    Range: -1 to 1
 ```
 
 ## Package: external_packages/vesc (external)
