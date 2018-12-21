@@ -23,7 +23,7 @@ In order to submit code to this project, several guidelines and rules have to be
 * Pull requests
   * Any changes on the master-branch need to be submitted trough pull requests
   * A pull request has to be approved by at least 1 person before it can be merged
-  * Please use the prefix **[WIP]** for work-in-progress pull requests.
+  * Please use the `work in progress` tag for work-in-progress pull requests.
 * Code guidelines
   * Any C++ code has the be formatted as specified in the .clang-format file
   * Any Python code has to be formatted as specified by the [PEP 8 Style Guide](https://www.python.org/dev/peps/pep-0008/)
