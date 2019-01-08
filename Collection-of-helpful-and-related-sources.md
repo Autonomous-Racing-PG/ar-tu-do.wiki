@@ -19,6 +19,7 @@ The tag #IMPORTANT marks sources that are especially important or helpful (in my
 * [How to run a racecar autonomously in a race-track/circuit](https://github.com/mlab-upenn/f1_10_sim) #GAZEBO #ROS #LIDAR #IMPORTANT
 * [Ackermann steering in Gazebo](http://wiki.ros.org/steer_bot_hardware_gazebo) #GAZEBO #ACKERMANN
 * [ros_control tutorial](http://gazebosim.org/tutorials?tut=ros_control&cat=connect_ros) #GAZEBO #ACKERMANN
+* [Setup ROS Navigation Stack](http://wiki.ros.org/navigation/Tutorials/RobotSetup) #PATH_PLANNING
 
 ## Related Projects / Work
 * [Collection of code from the F1tenth Porto Grand Prix](https://github.com/f1tenth/F110CPSWeek2018)
