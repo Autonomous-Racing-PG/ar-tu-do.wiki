@@ -49,7 +49,6 @@ digraph {
     subgraph cluster_simulation {
         label = "simulation";
 
-        drive_param_converter;
         vesc_sim_driver;
 
         "/racer/left_wheel_back_velocity_controller/command\n/racer/right_wheel_back_velocity_controller/command\n/racer/left_wheel_front_velocity_controller/command\n/racer/right_wheel_front_velocity_controller/command\n/racer/left_steering_hinge_position_controller/command\n/racer/right_steering_hinge_position_controller/command" [shape = box];
@@ -96,10 +95,6 @@ digraph {
     /* node: keyboard_controller */
     keyboard_controller -> "/set/drive_param";
     keyboard_controller -> "/set/dms";
-
-    /* node: drive_param_converter */
-    "/set/drive_param" -> drive_param_converter;
-    drive_param_converter -> "/racer/left_wheel_back_velocity_controller/command\n/racer/right_wheel_back_velocity_controller/command\n/racer/left_wheel_front_velocity_controller/command\n/racer/right_wheel_front_velocity_controller/command\n/racer/left_steering_hinge_position_controller/command\n/racer/right_steering_hinge_position_controller/command";
 
     /* node: gazebo_simulation */
     "/racer/left_wheel_back_velocity_controller/command\n/racer/right_wheel_back_velocity_controller/command\n/racer/left_wheel_front_velocity_controller/command\n/racer/right_wheel_front_velocity_controller/command\n/racer/left_steering_hinge_position_controller/command\n/racer/right_steering_hinge_position_controller/command" -> gazebo_simulation;

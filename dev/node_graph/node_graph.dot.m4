@@ -49,7 +49,6 @@ digraph {
     subgraph cluster_simulation {
         label = "simulation";
 
-        drive_param_converter;
         vesc_sim_driver;
 
         topics_racer_commands [shape = box];
@@ -96,10 +95,6 @@ digraph {
     /* node: keyboard_controller */
     keyboard_controller -> "/set/drive_param";
     keyboard_controller -> "/set/dms";
-
-    /* node: drive_param_converter */
-    "/set/drive_param" -> drive_param_converter;
-    drive_param_converter -> topics_racer_commands;
 
     /* node: gazebo_simulation */
     topics_racer_commands -> gazebo_simulation;
