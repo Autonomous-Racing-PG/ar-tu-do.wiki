@@ -18,6 +18,7 @@ digraph {
 
     subgraph cluster_control {
         label = "control";
+
         car_controller;
         dms_controller;
 
@@ -29,45 +30,57 @@ digraph {
 
     subgraph cluster_physical {
         label = "physical";
+
         vesc_driver_node [style=dashed];
     }
 
     subgraph cluster_manual_control {
         label = "manual";
+
         joy [style=dashed];
         joystick_controller;
-        "/joy" [shape = box];
         keyboard_controller;
+
+        "/joy" [shape = box];
+
         {rank=same; joystick_controller; keyboard_controller;}
     }
 
     subgraph cluster_simulation {
         label = "simulation";
+
         drive_param_converter;
-        topics_racer_commands [shape = box];
         vesc_sim_driver;
+
+        topics_racer_commands [shape = box];
 
         subgraph cluster_simulation_gazebo {
             label = "gazebo";
+
             gazebo_simulation [style=dotted];
+
             "/gazebo/link_states" [shape = box];
         }
     }
 
     subgraph cluster_autonomous {
         label = "autonomous";
-        "/pid_input" [shape = box];
+        
         wall_following;
         autonomous_control;
+
+        "/pid_input" [shape = box];
     }
 
     subgraph cluster_sensors {
         label = "sensors";
+        
+        racer_sensors;
+
         "/racer/laser/scan" [shape = box];
         "/odom" [shape = box];
-        "odom" [shape = box];
-        racer_sensors;
-        {rank=same; "/racer/laser/scan"; "/odom"; "odom";}
+
+        {rank=same; "/racer/laser/scan"; "/odom";}
     }
 
     /* ----- EDGES ----- */
@@ -78,9 +91,11 @@ digraph {
     /* node: joystick_controller */
     "/joy" -> joystick_controller;
     joystick_controller -> "/set/drive_param";
+    joystick_controller -> "/set/dms";
 
     /* node: keyboard_controller */
     keyboard_controller -> "/set/drive_param";
+    keyboard_controller -> "/set/dms";
 
     /* node: drive_param_converter */
     "/set/drive_param" -> drive_param_converter;
@@ -101,7 +116,7 @@ digraph {
     
     /* node: vesc_sim_driver */
     topics_motor_commands -> vesc_sim_driver;
-    vesc_sim_driver -> "odom";
+    vesc_sim_driver -> "/odom";
     vesc_sim_driver -> topics_racer_commands;
 
     /* node: vesc_driver_node */
