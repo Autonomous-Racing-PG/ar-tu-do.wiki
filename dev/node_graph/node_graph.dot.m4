@@ -57,8 +57,6 @@ digraph {
             label = "gazebo";
 
             gazebo_simulation [style=dotted];
-
-            "/gazebo/link_states" [shape = box];
         }
     }
 
@@ -73,8 +71,6 @@ digraph {
 
     subgraph cluster_sensors {
         label = "sensors";
-        
-        racer_sensors;
 
         "/racer/laser/scan" [shape = box];
         "/odom" [shape = box];
@@ -99,13 +95,12 @@ digraph {
     /* node: gazebo_simulation */
     topics_racer_commands -> gazebo_simulation;
     gazebo_simulation -> "/racer/laser/scan";
-    gazebo_simulation -> "/gazebo/link_states";
 
     /* node: wall_following */
     "/racer/laser/scan" -> wall_following;
     wall_following -> "/pid_input";
 
-    /* node:  autonomous_control*/
+    /* node: autonomous_control*/
     "/pid_input" -> autonomous_control;
     autonomous_control -> "/set/drive_param";
     
@@ -125,8 +120,4 @@ digraph {
     /* node: dms_controller */
     "/set/dms" -> dms_controller;
     dms_controller -> "/command";
-
-    /* node: racer_sensors */
-    "/gazebo/link_states" -> racer_sensors;
-    racer_sensors -> "/odom";
 }
