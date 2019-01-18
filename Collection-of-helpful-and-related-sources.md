@@ -20,7 +20,8 @@ The tag #IMPORTANT marks sources that are especially important or helpful (in my
 * [Ackermann steering in Gazebo](http://wiki.ros.org/steer_bot_hardware_gazebo) #GAZEBO #ACKERMANN
 * [ros_control tutorial](http://gazebosim.org/tutorials?tut=ros_control&cat=connect_ros) #GAZEBO #ACKERMANN
 * [Setup ROS Navigation Stack](http://wiki.ros.org/navigation/Tutorials/RobotSetup) #PATH_PLANNING
-* [MooreRobots Tutorial for Gazebo simulation and pathplanning](http://www.moorerobots.com/blog) #GAZEBO #PATH_PLANNING 
+* [MooreRobots Tutorial for Gazebo simulation and pathplanning](http://www.moorerobots.com/blog) #GAZEBO #PATH_PLANNING
+* [husarion ROS Tutorials] https://husarion.com/tutorials/ros-tutorials/1-ros-introduction/ #SLAM #PATH_PLANNING
 
 ## Related Projects / Work
 * [Collection of code from the F1tenth Porto Grand Prix](https://github.com/f1tenth/F110CPSWeek2018)
