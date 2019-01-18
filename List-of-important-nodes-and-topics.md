@@ -1,6 +1,6 @@
 This page is a comprehensive list of the most important packages, nodes and messages of this project.
 
-This is a representation of the current setup (dashed nodes are external, dotted "nodes" are informal/not nodes):
+This is a representation of the current setup (boxes are topics, dashed nodes are external, dotted nodes are abstract):
 
 [[/images/node_graph/node_graph.svg|node graph]]
 
@@ -8,7 +8,37 @@ This is a representation of the current setup (dashed nodes are external, dotted
 
 The "autonomous" package contains all code related to autonomous operation of the car.
 
-Contains no important nodes (yet).
+### Node: autonomous_control
+
+This node takes pid values and translates them into drive commands.
+
+```
+Input:
+    /pid_input 
+        Desc: Desired velocity and angle
+        Type: pid_input
+        
+Output:
+    /set/drive_param 
+        Desc: Desired velocity and angle
+        Type: drive_param
+```
+
+### Node: wall_following
+
+This node implements an autonomous wall-following algorithm for the car.
+
+```
+Input:
+    /racer/laser/scan 
+        Desc: Scan of the Lidar
+        Type: ???
+        
+Output:
+    /pid_input 
+        Desc: Desired velocity and angle
+        Type: pid_input
+```
 
 ## Package: car_control
 
@@ -32,13 +62,35 @@ Output:
     /commands/motor/speed 
         Desc: FOCBOX topic for velocity
         Type: Float64
-        Unit: ??? (rpm?)
+        Unit: ??? (erpm?)
         Range: 500 to 15000
+    /commands/motor/brake
+        Desc: FOCBOX topic for braking
+        Type: Float64
+        Unit: ???
+        Range: ???
     /commands/servo/position
         Desc: FOCBOX topic for angle
         Type: Float64
         Unit: ??? (unitless?)
         Range: 0 to 1
+```
+
+### Node: dms_controller
+
+This node handles the dead man switch.
+```
+Input:
+    /set/dms
+        Desc: Timestamp of dms being held
+        Type: Int64
+        
+Output:
+    /command
+        Desc: Has two possible values: 
+            "go" for normal operation and 
+            "stop" for emergency brake
+        Type: string
 ```
 
 ## Package: drive_msgs
@@ -61,6 +113,19 @@ angle:
     Range: -1 to 1
 ```
 
+### Message: pid_input
+Same as drive_param?
+```
+vel:
+    Type: Float64
+    Unit: relative
+    Range: -1 to 1
+error:
+    Type: Float64
+    Unit: relative
+    Range: -1 to 1
+```
+
 ## Package: external_packages/vesc (external)
 
 The "vesc" package communicates with the FOCBOX.
@@ -76,6 +141,11 @@ Input:
         Type: Float64
         Unit: ??? (rpm?)
         Range: ??? (hard limits here)
+    /commands/motor/brake
+        Desc: FOCBOX topic for braking
+        Type: Float64
+        Unit: ???
+        Range: ???
     /commands/servo/position
         Desc: FOCBOX topic for angle
         Type: Float64
@@ -88,19 +158,62 @@ Output:
 
 ## Package: simulation/racer_control
 
-The "racer_control" package relays the drive commands to the simulated Gazebo car.
+The "racer_control" package spawns all necessary controllers for the simulation in Gazebo.
 
-### Node: drive_param_converter
+This package contains no important nodes.
 
-This node takes abstract drive commands and translates them for the simulated car/joint controllers.
+## Package: simulation/racer_description
+
+The "racer_description" package contains a model of the racing car.
+
+The simulation of the car includes the following topics:
 
 ```
+Output:
+    /racer/camera1/image_raw
+        Desc: Image of the (simulated) camera
+        Type: ???
+    /racer/laser/scan
+        Desc: Output of the LIDAR
+        Type: ???
+    more?
+```
+
+## Package: simulation/racer_world
+
+The "racer_world" package contains launch files for the simulation of the car.
+
+Contains no important nodes.
+
+## Package: simulation/vesc_sim
+
+The "vesc_sim" package simulates the Focbox in Gazebo.
+
+### Node: vesc_sim_driver
+
+This node simulates the Focbox in Gazebo.
+```
 Input:
-    /set/drive_param
-        Desc: Desired velocity and angle
-        Type: drive_param
+    /commands/motor/speed 
+        Desc: FOCBOX topic for velocity
+        Type: Float64
+        Unit: ??? (rpm?)
+        Range: ??? (hard limits here)
+    /commands/motor/brake
+        Desc: FOCBOX topic for braking
+        Type: Float64
+        Unit: ???
+        Range: ???
+    /commands/servo/position
+        Desc: FOCBOX topic for angle
+        Type: Float64
+        Unit: ??? (unitless?)
+        Range: 0 to 1
 
 Output:
+    /odom
+        Desc: Odometry data
+        Type: nav_msgs/Odometry
     /racer/left_wheel_back_velocity_controller/command
         Desc: Velocity of the left back wheel
         Type: Float64
@@ -126,28 +239,6 @@ Output:
         Type: Float64
         Unit: ???
 ```
-
-## Package: simulation/racer_description
-
-The "racer_description" package contains a model of the racing car.
-
-The simulation of the car includes the following topics:
-
-```
-Output:
-    /racer/camera1/image_raw
-        Desc: Image of the (simulated) camera
-        Type: ???
-    /racer/laser/scan
-        Desc: Output of the LIDAR
-        Type: ???
-```
-
-## Package: simulation/racer_world
-
-The "racer_world" package contains launch files for the simulation of the car.
-
-Contains no important nodes.
 
 ## Package: teleoperation
 
@@ -181,6 +272,9 @@ Output:
     /set/drive_param
         Desc: Desired velocity and angle
         Type: drive_param
+    /set/dms
+        Desc: Timestamp of dms being held
+        Type: Int64
 ```
 
 ### Node: keyboard_controller
@@ -195,4 +289,7 @@ Output:
     /set/drive_param
         Desc: Desired velocity and angle
         Type: drive_param
+    /set/dms
+        Desc: Timestamp of dms being held
+        Type: Int64
 ```
