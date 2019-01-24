@@ -19,8 +19,8 @@ Input:
         Type: pid_input
         
 Output:
-    /set/drive_param 
-        Desc: Desired velocity and angle
+    /input/drive_param/wallfollowing
+        Desc: Desired velocity and angle from wallfollowing
         Type: drive_param
 ```
 
@@ -91,6 +91,27 @@ Output:
             "go" for normal operation and 
             "stop" for emergency brake
         Type: string
+```
+
+### Node: drive_parameters_multiplexer
+
+This node handles the commands from the (currently) three different input methods: keyboard, joystick and wallfollowing algorithm.
+```
+Input:
+    /input/drive_param/keyboard
+        Desc: Desired velocity and angle from keyboard
+        Type: drive_param
+    /input/drive_param/joystick
+        Desc: Desired velocity and angle from joystick
+        Type: drive_param
+    /input/drive_param/wallfollowing
+        Desc: Desired velocity and angle from wallfollowing
+        Type: drive_param
+        
+Output:
+    /set/drive_param
+        Desc: Desired velocity and angle
+        Type: drive_param
 ```
 
 ## Package: drive_msgs
@@ -269,8 +290,8 @@ Input:
         Type: sensor_msgs/joy
 
 Output:
-    /set/drive_param
-        Desc: Desired velocity and angle
+    /input/drive_param/joystick
+        Desc: Desired velocity and angle from joystick
         Type: drive_param
     /set/dms
         Desc: Timestamp of dms being held
@@ -286,8 +307,8 @@ Input:
     <physical keyboard presses>
 
 Output:
-    /set/drive_param
-        Desc: Desired velocity and angle
+    /input/drive_param/keyboard
+        Desc: Desired velocity and angle from keyboard
         Type: drive_param
     /set/dms
         Desc: Timestamp of dms being held
