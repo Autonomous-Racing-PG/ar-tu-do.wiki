@@ -21,11 +21,17 @@ digraph {
 
         car_controller;
         dms_controller;
+        drive_parameters_multiplexer;
 
+        "/input/drive_param/keyboard" [shape = box];
+        "/input/drive_param/joystick" [shape = box];
+        "/input/drive_param/wallfollowing" [shape = box];
         "/set/drive_param" [shape = box];
         "/command" [shape = box];
         "/set/dms" [shape = box];
         topics_motor_commands [shape = box];
+
+        {rank=same; "/input/drive_param/keyboard"; "/input/drive_param/joystick"; "/input/drive_param/wallfollowing";}
     }
 
     subgraph cluster_physical {
@@ -85,11 +91,11 @@ digraph {
 
     /* node: joystick_controller */
     "/joy" -> joystick_controller;
-    joystick_controller -> "/set/drive_param";
+    joystick_controller -> "/input/drive_param/joystick";
     joystick_controller -> "/set/dms";
 
     /* node: keyboard_controller */
-    keyboard_controller -> "/set/drive_param";
+    keyboard_controller -> "/input/drive_param/keyboard";
     keyboard_controller -> "/set/dms";
 
     /* node: gazebo_simulation */
@@ -102,7 +108,13 @@ digraph {
 
     /* node: autonomous_control*/
     "/pid_input" -> autonomous_control;
-    autonomous_control -> "/set/drive_param";
+    autonomous_control -> "/input/drive_param/wallfollowing";
+
+    /* node: drive_parameters_multiplexer */
+    "/input/drive_param/keyboard" -> drive_parameters_multiplexer;
+    "/input/drive_param/joystick" -> drive_parameters_multiplexer;
+    "/input/drive_param/wallfollowing" -> drive_parameters_multiplexer;
+    drive_parameters_multiplexer -> "/set/drive_param";
     
     /* node: vesc_sim_driver */
     topics_motor_commands -> vesc_sim_driver;
