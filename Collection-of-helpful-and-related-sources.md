@@ -22,6 +22,7 @@ The tag #IMPORTANT marks sources that are especially important or helpful (in my
 * [Setup ROS Navigation Stack](http://wiki.ros.org/navigation/Tutorials/RobotSetup) #PATH_PLANNING
 * [MooreRobots Tutorial for Gazebo simulation and pathplanning](http://www.moorerobots.com/blog) #GAZEBO #PATH_PLANNING
 * [husarion ROS Tutorials] https://husarion.com/tutorials/ros-tutorials/1-ros-introduction/ #SLAM #PATH_PLANNING
+* [Build a map from logged data with gmapping](http://wiki.ros.org/cn/slam_gmapping/Tutorials/MappingFromLoggedData) #SLAM
 
 ## Related Projects / Work
 * [Collection of code from the F1tenth Porto Grand Prix](https://github.com/f1tenth/F110CPSWeek2018)
