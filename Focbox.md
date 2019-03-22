@@ -1,5 +1,9 @@
 ## Control via Focbox
 **(Connected to power supply and USB?)**
+
+Note that in the launch files in our codebase, the vesc node is already started.
+If you use these, you don't need to follow the instructions below.
+
 ### VESC Tool
 The focbox can be setup and adjusted via the [VESC tool](https://vesc-project.com/vesc_tool).
 To be able to use the steering servo, it is necessary to set SERVO_OUT_ENABLE to 1 in conf_general.h of the firmware.
