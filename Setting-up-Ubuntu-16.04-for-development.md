@@ -16,6 +16,7 @@ In general, it is hepful to have a look at the `.travis.yml` file in the project
 
 ## Enable proprietary graphics card drivers
 Go to "Software and Updates" -> "Additional drivers" and enable proprietary drivers.
+If you don't do this, the simulated Lidar in gazebo might not work properly.
 
 # Optional
 ## Setup Gitkraken
