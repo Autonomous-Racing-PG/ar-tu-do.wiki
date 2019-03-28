@@ -2,6 +2,15 @@
 ## Installing ROS kinetic
 Follow [this](http://wiki.ros.org/kinetic/Installation/Ubuntu) tutorial to install ROS kinetic
 
+Go into the `/ros_ws` directory in the project and run `rosdep install -y --from-paths src --ignore-src --rosdistro kinetic` to autoatically install all dependencies.
+
+You might need to install catkin-tools: `sudo apt-get install python-catkin-tools`.
+
+In general, it is hepful to have a look at the `.travis.yml` file in the project root directory, as it contains instructions to install ROS and build the project on a fresh install of Linux.
+
+## Enable proprietary graphics card drivers
+Go to "Software and Updates" -> "Additional drivers" and enable proprietary drivers.
+
 # Optional
 ## Setup Gitkraken
 * Install it by
