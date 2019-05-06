@@ -4,6 +4,8 @@ This is a representation of the current setup (boxes are topics, dashed nodes ar
 
 [[/images/node_graph/node_graph.svg|node graph]]
 
+NOTE: Everything below is probably outdated. Proceed with caution.
+
 ## Package: autonomous
 
 The "autonomous" package contains all code related to autonomous operation of the car.
