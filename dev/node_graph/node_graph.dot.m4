@@ -23,21 +23,17 @@ digraph {
         dms_controller;
         drive_parameters_multiplexer;
 
-        "/input/drive_param/keyboard" [shape = box];
-        "/input/drive_param/joystick" [shape = box];
-        "/input/drive_param/wallfollowing" [shape = box];
-        "/set/drive_param" [shape = box];
-        "/command" [shape = box];
-        "/set/dms" [shape = box];
+        "/commands/drive_mode" [shape = box];
+        "/commands/drive_param" [shape = box];
         topics_motor_commands [shape = box];
-
-        {rank=same; "/input/drive_param/keyboard"; "/input/drive_param/joystick"; "/input/drive_param/wallfollowing";}
     }
 
     subgraph cluster_physical {
         label = "physical";
 
         vesc_driver_node [style=dashed];
+        vesc_to_odom [style=dashed];
+        hokuyo [style=dashed];
     }
 
     subgraph cluster_manual_control {
@@ -48,14 +44,22 @@ digraph {
         keyboard_controller;
 
         "/joy" [shape = box];
+        "/input/drive_param/keyboard" [shape = box];
+        "/input/drive_param/joystick" [shape = box];
+        "/input/heartbeat_manual" [shape = box];
+        "/input/heartbeat_autonomous" [shape = box];
 
         {rank=same; joystick_controller; keyboard_controller;}
+        {rank=same; "/input/drive_param/keyboard"; "/input/drive_param/joystick";}
+        {rank=same; "/input/heartbeat_manual"; "/input/heartbeat_autonomous";}
     }
 
     subgraph cluster_simulation {
         label = "simulation";
 
         vesc_sim_driver;
+        lap_timer;
+        speedometer;
 
         topics_racer_commands [shape = box];
 
@@ -69,19 +73,24 @@ digraph {
     subgraph cluster_autonomous {
         label = "autonomous";
         
-        wall_following;
-        autonomous_control;
+        wall_following1;
+        wall_following2;
+        emergency_stop;
 
-        "/pid_input" [shape = box];
+        "/input/drive_param/autonomous" [shape = box];
+        "/emergency_stop" [shape = box];
+
+        {rank=same; wall_following1; wall_following2;}
     }
 
     subgraph cluster_sensors {
         label = "sensors";
 
-        "/racer/laser/scan" [shape = box];
+        "/scan" [shape = box];
         "/odom" [shape = box];
+        "/imu" [shape = box];
 
-        {rank=same; "/racer/laser/scan"; "/odom";}
+        {rank=same; "/scan"; "/odom"; "/imu";}
     }
 
     /* ----- EDGES ----- */
@@ -92,29 +101,39 @@ digraph {
     /* node: joystick_controller */
     "/joy" -> joystick_controller;
     joystick_controller -> "/input/drive_param/joystick";
-    joystick_controller -> "/set/dms";
+    joystick_controller -> "/input/heartbeat_manual";
+    joystick_controller -> "/input/heartbeat_autonomous";
 
     /* node: keyboard_controller */
+    "/commands/drive_mode" -> keyboard_controller;
     keyboard_controller -> "/input/drive_param/keyboard";
-    keyboard_controller -> "/set/dms";
+    keyboard_controller -> "/input/heartbeat_manual";
+    keyboard_controller -> "/input/heartbeat_autonomous";
 
     /* node: gazebo_simulation */
     topics_racer_commands -> gazebo_simulation;
-    gazebo_simulation -> "/racer/laser/scan";
+    gazebo_simulation -> "/scan";
+    gazebo_simulation -> "/imu";
 
-    /* node: wall_following */
-    "/racer/laser/scan" -> wall_following;
-    wall_following -> "/pid_input";
+    /* node: wall_following1 */
+    "/scan" -> wall_following1;
+    "/emergency_stop" -> wall_following1;
+    wall_following1 -> "/input/drive_param/autonomous";
 
-    /* node: autonomous_control*/
-    "/pid_input" -> autonomous_control;
-    autonomous_control -> "/input/drive_param/wallfollowing";
+    /* node: wall_following2 */
+    "/scan" -> wall_following2;
+    wall_following2 -> "/input/drive_param/autonomous";
+
+    /* node: emergency_stop */
+    "/scan" -> emergency_stop;
+    emergency_stop -> "/emergency_stop";
 
     /* node: drive_parameters_multiplexer */
+    "/commands/drive_mode" -> drive_parameters_multiplexer;
     "/input/drive_param/keyboard" -> drive_parameters_multiplexer;
     "/input/drive_param/joystick" -> drive_parameters_multiplexer;
-    "/input/drive_param/wallfollowing" -> drive_parameters_multiplexer;
-    drive_parameters_multiplexer -> "/set/drive_param";
+    "/input/drive_param/autonomous" -> drive_parameters_multiplexer;
+    drive_parameters_multiplexer -> "/commands/drive_param";
     
     /* node: vesc_sim_driver */
     topics_motor_commands -> vesc_sim_driver;
@@ -124,12 +143,25 @@ digraph {
     /* node: vesc_driver_node */
     topics_motor_commands -> vesc_driver_node;
 
+    /* node: vesc_to_odom */
+    vesc_to_odom -> "/odom";
+
+    /* node: hokuyo */
+    hokuyo -> "/scan";
+
     /* node: car_controller */
-    "/command" -> car_controller;
-    "/set/drive_param" -> car_controller;
+    "/commands/drive_param" -> car_controller;
+    "/commands/drive_mode" -> car_controller;
     car_controller -> topics_motor_commands;
 
     /* node: dms_controller */
-    "/set/dms" -> dms_controller;
-    dms_controller -> "/command";
+    "/input/heartbeat_manual" -> dms_controller;
+    "/input/heartbeat_autonomous" -> dms_controller;
+    dms_controller -> "/commands/drive_mode";
+
+    /* node: lap_timer */
+    gazebo_simulation -> lap_timer;
+
+    /* node: speedometer */
+    gazebo_simulation -> speedometer;
 }
