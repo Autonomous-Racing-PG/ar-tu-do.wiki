@@ -11,4 +11,4 @@ This page should describe behaviour on the `master` branch.
     cd ros_ws
     catkin_make
     source devel/setup.zsh (or setup.bash)
-    roslaunch launch/gazebo_car-teleop.launch
+    roslaunch launch/gazebo.launch
