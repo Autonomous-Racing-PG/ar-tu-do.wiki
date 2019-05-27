@@ -53,6 +53,7 @@ If you would like to create "wip" commits, please do so locally or on a fork.
 
 ## Details about the car
 * [Car description](Car-description)
+* [VNC](VNC)
 * [Focbox](Focbox)
 * [Camera](Camera)
 * [LIDAR](LIDAR)
