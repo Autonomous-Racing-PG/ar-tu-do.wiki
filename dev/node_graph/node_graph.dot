@@ -10,9 +10,12 @@
 
 
 
+
 digraph {
     newrank = true;
-    /*rankdir = LR;*/
+    nodesep = 0.5;
+    ranksep = 1;
+    rankdir = LR;
 
     /* ----- VERTICES ----- */
 
@@ -46,12 +49,10 @@ digraph {
         "/joy" [shape = box];
         "/input/drive_param/keyboard" [shape = box];
         "/input/drive_param/joystick" [shape = box];
-        "/input/heartbeat_manual" [shape = box];
-        "/input/heartbeat_autonomous" [shape = box];
+        "/input/heartbeat_manual\n/input/heartbeat_autonomous" [shape = box];
 
         {rank=same; joystick_controller; keyboard_controller;}
         {rank=same; "/input/drive_param/keyboard"; "/input/drive_param/joystick";}
-        {rank=same; "/input/heartbeat_manual"; "/input/heartbeat_autonomous";}
     }
 
     subgraph cluster_simulation {
@@ -60,8 +61,11 @@ digraph {
         vesc_sim_driver;
         lap_timer;
         speedometer;
+        crash_detector;
 
         "/racer/left_wheel_back_velocity_controller/command\n/racer/right_wheel_back_velocity_controller/command\n/racer/left_wheel_front_velocity_controller/command\n/racer/right_wheel_front_velocity_controller/command\n/racer/left_steering_hinge_position_controller/command\n/racer/right_steering_hinge_position_controller/command" [shape = box];
+        "/crash" [shape = box];
+        "/lap_time" [shape = box];
 
         subgraph cluster_simulation_gazebo {
             label = "gazebo";
@@ -76,9 +80,10 @@ digraph {
         wall_following1;
         wall_following2;
         emergency_stop;
+        q_learning;
 
         "/input/drive_param/autonomous" [shape = box];
-        "/emergency_stop" [shape = box];
+        "/input/emergencystop" [shape = box];
 
         {rank=same; wall_following1; wall_following2;}
     }
@@ -101,14 +106,12 @@ digraph {
     /* node: joystick_controller */
     "/joy" -> joystick_controller;
     joystick_controller -> "/input/drive_param/joystick";
-    joystick_controller -> "/input/heartbeat_manual";
-    joystick_controller -> "/input/heartbeat_autonomous";
+    joystick_controller -> "/input/heartbeat_manual\n/input/heartbeat_autonomous"
 
     /* node: keyboard_controller */
     "/commands/drive_mode" -> keyboard_controller;
     keyboard_controller -> "/input/drive_param/keyboard";
-    keyboard_controller -> "/input/heartbeat_manual";
-    keyboard_controller -> "/input/heartbeat_autonomous";
+    keyboard_controller -> "/input/heartbeat_manual\n/input/heartbeat_autonomous"
 
     /* node: gazebo_simulation */
     "/racer/left_wheel_back_velocity_controller/command\n/racer/right_wheel_back_velocity_controller/command\n/racer/left_wheel_front_velocity_controller/command\n/racer/right_wheel_front_velocity_controller/command\n/racer/left_steering_hinge_position_controller/command\n/racer/right_steering_hinge_position_controller/command" -> gazebo_simulation;
@@ -117,7 +120,6 @@ digraph {
 
     /* node: wall_following1 */
     "/scan" -> wall_following1;
-    "/emergency_stop" -> wall_following1;
     wall_following1 -> "/input/drive_param/autonomous";
 
     /* node: wall_following2 */
@@ -126,7 +128,7 @@ digraph {
 
     /* node: emergency_stop */
     "/scan" -> emergency_stop;
-    emergency_stop -> "/emergency_stop";
+    emergency_stop -> "/input/emergencystop";
 
     /* node: drive_parameters_multiplexer */
     "/commands/drive_mode" -> drive_parameters_multiplexer;
@@ -155,13 +157,23 @@ digraph {
     car_controller -> "/commands/motor/speed\n/commands/motor/break\n/commands/servo/position";
 
     /* node: dms_controller */
-    "/input/heartbeat_manual" -> dms_controller;
-    "/input/heartbeat_autonomous" -> dms_controller;
+    "/input/emergencystop" -> dms_controller;
+    "/input/heartbeat_manual\n/input/heartbeat_autonomous" -> dms_controller;
     dms_controller -> "/commands/drive_mode";
 
     /* node: lap_timer */
     gazebo_simulation -> lap_timer;
+    lap_timer -> "/lap_time";
 
     /* node: speedometer */
     gazebo_simulation -> speedometer;
+
+    /* node: crash_detector */
+    gazebo_simulation -> crash_detector;
+    crash_detector -> "/crash";
+
+    /* node: q_learning */
+    "/scan" -> q_learning;
+    gazebo_simulation -> q_learning;
+    q_learning -> "/input/drive_param/autonomous";
 }
