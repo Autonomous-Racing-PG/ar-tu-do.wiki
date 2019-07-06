@@ -50,6 +50,7 @@ If you would like to create "wip" commits, please do so locally or on a fork.
 ## Details about the software
 * [Source code documentation](https://autonomous-racing-pg.github.io/ros.package/html/index.html)
 * [List of important nodes and topics](https://github.com/Autonomous-Racing-PG/ros.package/wiki/List-of-important-nodes-and-topics)
+* [Building a map with Cartographer](https://github.com/Autonomous-Racing-PG/ros.package/wiki/Building-a-map-with-Cartographer)
 
 ## Details about the car
 * [Car description](Car-description)
